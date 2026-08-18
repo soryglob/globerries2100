@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Oficial - Panel Central</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #0f172a; color: #fff; text-align: center; }
+        .cover-photo { width: 100%; max-height: 400px; object-fit: cover; }
+        .videos-container { display: flex; justify-content: center; gap: 20px; padding: 20px; flex-wrap: wrap; }
+        video { width: 100%; max-width: 400px; border-radius: 8px; }
+        .btn-container { padding: 20px; }
+        .btn { background: #3b82f6; color: white; border: none; padding: 10px 20px; margin: 5px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .btn:hover { background: #2563eb; }
+        .panel-link { margin-top: 30px; display: inline-block; color: #93c5fd; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- Foto de portada personal -->
+    <header>
+        <img src="tu_foto_portada.jpg" alt="Foto de Portada Personal" class="cover-photo">
+    </header>
+
+    <!-- Vídeos de portada: Horizontal y Vertical -->
+    <section class="videos-container">
+        <div>
+            <h3>Versión Ordenador (Horizontal)</h3>
+            <video controls src="video_horizontal.mp4"></video>
+        </div>
+        <div>
+            <h3>Versión Móvil (Vertical)</h3>
+            <video controls src="video_vertical.mp4"></video>
+        </div>
+    </section>
+
+    <!-- Botones funcionales para los pilares -->
+    <section class="btn-container">
+        <h2>Pilares y Módulos de IA</h2>
+        <button class="btn" onclick="cargarPilar('Pilar_1')">Pilar 1</button>
+        <button class="btn" onclick="cargarPilar('Pilar_2')">Pilar 2</button>
+        <button class="btn" onclick="cargarPilar('Pilar_3')">Pilar 3</button>
+        <button class="btn" onclick="cargarPilar('Pilar_4')">Pilar 4</button>
+        <button class="btn" onclick="cargarPilar('Pilar_5')">Pilar 5</button>
+    </section>
+
+    <!-- Enlace al panel de control protegido -->
+    <div>
+        <a href="panel/config.html" class="panel-link">🔒 Entrar al Panel de Configuración (Clave inicial: 1234)</a>
+    </div>
+
+    <script>
+        function cargarPilar(pilar) {
+            alert("Cargando el entorno y la IA de: " + pilar);
+            // Aquí se enlazará la vista del pilar correspondiente
+        }
+    </script>
+</body>
+</html>

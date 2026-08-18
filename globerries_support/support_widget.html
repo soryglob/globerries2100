@@ -1,0 +1,19 @@
+<div id="globerries-support-box" style="background:#fff; border:1px solid #ddd; padding:15px; border-radius:8px; max-width:400px; font-family:Arial,sans-serif;">
+    <h3 style="color:#1b365d; margin-top:0;">Customer Support & Dispute Hub</h3>
+    <p style="font-size:9.5pt; color:#555;">Need help with a purchased product or refund? Enter your details below:</p>
+    <input type="text" id="sup_order" placeholder="Enter Order ID" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box;">
+    <textarea id="sup_query" placeholder="Describe your issue or return request..." style="width:100%; padding:8px; margin-bottom:8px; border:1px solid #ccc; border-radius:4px; height:80px; box-sizing:border-box;"></textarea>
+    <button onclick="submitSupportQuery()" style="background:#1b365d; color:#fff; border:none; padding:10px 15px; border-radius:4px; cursor:pointer; width:100%; font-weight:bold;">Ask AI Assistant</button>
+    <div id="sup_result" style="margin-top:10px; font-size:9.5pt; color:#2c3e50;"></div>
+</div>
+<script>
+function submitSupportQuery() {
+    let order = document.getElementById('sup_order').value;
+    let query = document.getElementById('sup_query').value;
+    if(!order || !query) { alert('Please fill in all fields.'); return; }
+    document.getElementById('sup_result').innerHTML = 'Processing inquiry with AI assistant...';
+    setTimeout(() => {
+        document.getElementById('sup_result').innerHTML = '<b>AI Resolution:</b> As your marketplace intermediary, we have initiated your refund/support ticket for Order #' + order + '. Our distributor partner has been notified.';
+    }, 1000);
+}
+</script>

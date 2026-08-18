@@ -1,0 +1,19 @@
+PROYECTOS TOTALES PARA GITHUB (12)
+----------------------------------
+1. cuentos_infantiles (Base: 10.000 cuentos + Voz Humana)
+2. chistes_humanos (Base: 10.000 chistes Bulă, Ion, Măria + Voz Humana)
+3. App_03
+4. App_04
+5. App_05
+6. App_06
+7. App_07
+8. App_08
+9. App_09
+10. App_10
+11. App_11
+12. App_12
+
+INSTRUCCIONES PARA SUBIR A GITHUB:
+- Cada app está en su carpeta raíz.
+- Ya tienen 'git init' y su primer 'commit'.
+- Siguiente paso: Crear repositorio en GitHub y hacer 'git remote add origin'.

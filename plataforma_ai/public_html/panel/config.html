@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Configuración Protegido</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1e293b; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #334155; padding: 30px; border-radius: 10px; width: 350px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        input { width: 90%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #475569; background: #0f172a; color: #fff; }
+        button { background: #10b981; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background: #059669; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla de Login -->
+    <div id="login-box" class="card">
+        <h2>Panel Seguro</h2>
+        <p>Introduce la clave secreta:</p>
+        <input type="password" id="clave-input" placeholder="Clave (por defecto 1234)">
+        <button onclick="verificarClave()">Acceder</button>
+    </div>
+
+    <!-- Panel de Configuración (Oculto hasta autenticarse) -->
+    <div id="dashboard-box" class="card hidden">
+        <h2>Configuración General</h2>
+        <p>Sistemas de Pago y Cuentas:</p>
+        <input type="text" placeholder="Número de Cuenta / IBAN">
+        <input type="text" placeholder="Stripe API Key">
+        <input type="text" placeholder="Wallet Criptomonedas">
+        
+        <hr style="border:0; border-top:1px solid #475569; margin: 20px 0;">
+        
+        <h3>Cambiar Clave Secreta</h3>
+        <input type="password" id="nueva-clave" placeholder="Nueva Clave Secreta">
+        <button onclick="cambiarClave()">Guardar Nueva Clave</button>
+    </div>
+
+    <script>
+        let claveActual = localStorage.getItem('claveSecreta') || '1234';
+
+        function verificarClave() {
+            const ingresada = document.getElementById('clave-input').value;
+            if (ingresada === claveActual) {
+                document.getElementById('login-box').classList.add('hidden');
+                document.getElementById('dashboard-box').classList.remove('hidden');
+            } else {
+                alert('Clave incorrecta. (Pruebe con 1234)');
+            }
+        }
+
+        function cambiarClave() {
+            const nueva = document.getElementById('nueva-clave').value;
+            if (nueva.trim() !== '') {
+                localStorage.setItem('claveSecreta', nueva);
+                claveActual = nueva;
+                alert('¡Clave cambiada con éxito!');
+                document.getElementById('nueva-clave').value = '';
+            } else {
+                alert('La clave no puede estar vacía.');
+            }
+        }
+    </script>
+</body>
+</html>
